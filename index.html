@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#120d0a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>To 爸爸妈妈 · 2027 跨年放映</title>
+    <meta name="description" content="一场只属于爸爸妈妈的 2027 跨年互动放映 — From mjy" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231e140e'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23f3d28c' stroke-width='3'/%3E%3Ctext x='32' y='39' font-size='16' text-anchor='middle' fill='%23f3d28c' font-family='serif'%3E27%3C/text%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-C_r4EaSp.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CERijVG_.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="bg-canvas" aria-hidden="true"></canvas>
+      <div class="letterbox letterbox-top" aria-hidden="true"></div>
+      <div class="letterbox letterbox-bottom" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <!-- Top bar -->
+      <header class="top-bar" id="top-bar">
+        <div class="brand">
+          <span class="brand-kicker">FILM NO. 2027</span>
+          <span class="brand-main">To 爸爸妈妈 <i>·</i> From mjy</span>
+        </div>
+        <button class="vinyl-btn" id="vinyl-btn" aria-label="音乐开关" aria-pressed="true">
+          <span class="vinyl-disc" id="vinyl-disc">
+            <span class="vinyl-label">mjy</span>
+          </span>
+          <span class="vinyl-arm"></span>
+          <span class="vinyl-mute" id="vinyl-mute">♪</span>
+        </button>
+      </header>
+
+      <main class="stage" id="stage">
+        <!-- Scene 1 -->
+        <section class="scene scene-fire" id="scene-1" data-scene="1">
+          <canvas id="fire-canvas"></canvas>
+          <div class="scene-head fire-head">
+            <p class="scene-kicker">SCENE 01 · COUNTDOWN</p>
+            <h2 class="scene-title">2027 零点倒计时</h2>
+            <div class="flip-clock" id="flip-clock" aria-live="off">
+              <div class="flip-unit"><div class="flip-card"><span id="cd-d">00</span></div><small>天</small></div>
+              <div class="flip-sep">:</div>
+              <div class="flip-unit"><div class="flip-card"><span id="cd-h">00</span></div><small>时</small></div>
+              <div class="flip-sep">:</div>
+              <div class="flip-unit"><div class="flip-card"><span id="cd-m">00</span></div><small>分</small></div>
+              <div class="flip-sep">:</div>
+              <div class="flip-unit"><div class="flip-card"><span id="cd-s">00</span></div><small>秒</small></div>
+            </div>
+            <p class="countdown-note" id="countdown-note">距离 2027 年 1 月 1 日零点</p>
+          </div>
+          <div class="fire-bottom">
+            <p class="hint-line" id="fire-hint">轻点夜空，烟花就在指尖绽放</p>
+            <div class="btn-row">
+              <button class="btn btn-gold" id="btn-finale">✨ 提前体验零点烟花秀</button>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-ghost" id="btn-mic">🎤 开启吹气/喊声放烟花</button>
+            </div>
+            <p class="mic-status" id="mic-status"></p>
+          </div>
+          <div class="sparkler-text" id="sparkler-text" aria-hidden="true">2027 新年快乐</div>
+        </section>
+
+        <!-- Scene 2 -->
+        <section class="scene scene-lantern" id="scene-2" data-scene="2" hidden>
+          <canvas id="lantern-canvas"></canvas>
+          <div class="scene-head lantern-head">
+            <p class="scene-kicker">SCENE 02 · SKY LANTERNS</p>
+            <h2 class="scene-title">手写心愿 · 放孔明灯</h2>
+            <p class="scene-sub">点一点天上的灯，看看 mjy 写给你们的话</p>
+          </div>
+          <div class="lantern-panel">
+            <div class="wish-chips" id="wish-chips">
+              <button class="chip" data-wish="身体健康">身体健康</button>
+              <button class="chip" data-wish="平安顺遂">平安顺遂</button>
+              <button class="chip" data-wish="开心发财">开心发财</button>
+              <button class="chip" data-wish="一家人常相伴">一家人常相伴</button>
+            </div>
+            <div class="wish-input-row">
+              <input id="wish-input" type="text" maxlength="24" placeholder="写下 2027 的心愿…" autocomplete="off" />
+              <button class="btn btn-gold btn-release" id="btn-release">🏮 点灯放飞</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Scene 3 -->
+        <section class="scene scene-fortune" id="scene-3" data-scene="3" hidden>
+          <div class="scene-head">
+            <p class="scene-kicker">SCENE 03 · FORTUNE</p>
+            <h2 class="scene-title">摇一摇 · 鎏金好运签</h2>
+            <p class="scene-sub">晃一晃手机，或点下面的按钮，抽一支 2027 上上签</p>
+          </div>
+          <div class="cylinder-wrap" id="cylinder-wrap">
+            <svg class="cylinder" id="cylinder" viewBox="0 0 260 330" aria-label="2027 上上签筒">
+              <defs>
+                <linearGradient id="goldBody" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0" stop-color="#6e4516" />
+                  <stop offset="0.18" stop-color="#c8903f" />
+                  <stop offset="0.38" stop-color="#f8e2a6" />
+                  <stop offset="0.55" stop-color="#d9a552" />
+                  <stop offset="0.82" stop-color="#a56c26" />
+                  <stop offset="1" stop-color="#5a3610" />
+                </linearGradient>
+                <linearGradient id="goldRim" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0" stop-color="#7a4c18" />
+                  <stop offset="0.35" stop-color="#fbe7b0" />
+                  <stop offset="0.6" stop-color="#e0ad58" />
+                  <stop offset="1" stop-color="#6a4012" />
+                </linearGradient>
+                <linearGradient id="stickGrad" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0" stop-color="#b9853f" />
+                  <stop offset="0.5" stop-color="#f3d9a0" />
+                  <stop offset="1" stop-color="#a8742f" />
+                </linearGradient>
+                <radialGradient id="innerDark" cx="0.5" cy="0.5" r="0.5">
+                  <stop offset="0" stop-color="#2a170a" />
+                  <stop offset="1" stop-color="#120a05" />
+                </radialGradient>
+                <linearGradient id="plaque" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0" stop-color="#5a1414" />
+                  <stop offset="1" stop-color="#340a0a" />
+                </linearGradient>
+              </defs>
+              <ellipse cx="130" cy="312" rx="92" ry="12" fill="rgba(0,0,0,0.45)" />
+              <g class="sticks" id="sticks">
+                <g transform="rotate(-16 78 120)"><rect x="72" y="34" width="11" height="120" rx="4" fill="url(#stickGrad)" /><rect x="72" y="34" width="11" height="16" rx="3" fill="#b3261e" /></g>
+                <g transform="rotate(-8 104 120)"><rect x="98" y="18" width="11" height="136" rx="4" fill="url(#stickGrad)" /><rect x="98" y="18" width="11" height="16" rx="3" fill="#b3261e" /></g>
+                <g transform="rotate(0 130 120)"><rect x="124" y="8" width="11" height="146" rx="4" fill="url(#stickGrad)" /><rect x="124" y="8" width="11" height="16" rx="3" fill="#b3261e" /></g>
+                <g transform="rotate(8 156 120)"><rect x="150" y="20" width="11" height="134" rx="4" fill="url(#stickGrad)" /><rect x="150" y="20" width="11" height="16" rx="3" fill="#b3261e" /></g>
+                <g transform="rotate(16 182 120)"><rect x="176" y="36" width="11" height="118" rx="4" fill="url(#stickGrad)" /><rect x="176" y="36" width="11" height="16" rx="3" fill="#b3261e" /></g>
+              </g>
+              <path d="M52 118 L208 118 L200 300 Q130 314 60 300 Z" fill="url(#goldBody)" />
+              <ellipse cx="130" cy="118" rx="78" ry="20" fill="url(#goldRim)" />
+              <ellipse cx="130" cy="118" rx="66" ry="14" fill="url(#innerDark)" />
+              <path d="M56 140 Q130 152 204 140" stroke="rgba(255,240,200,0.55)" stroke-width="2" fill="none" />
+              <path d="M58 282 Q130 296 202 282" stroke="rgba(255,240,200,0.45)" stroke-width="2" fill="none" />
+              <path d="M62 150 L70 278" stroke="rgba(255,245,215,0.25)" stroke-width="3" fill="none" />
+              <rect x="92" y="166" width="76" height="104" rx="8" fill="url(#plaque)" stroke="#f3d28c" stroke-width="2" />
+              <rect x="97" y="171" width="66" height="94" rx="6" fill="none" stroke="rgba(243,210,140,0.45)" stroke-width="1" />
+              <text x="130" y="197" text-anchor="middle" fill="#f8e2a6" font-size="22" font-family="Georgia,serif" letter-spacing="3">2027</text>
+              <text x="130" y="228" text-anchor="middle" fill="#f3d28c" font-size="24" font-family="'Noto Serif SC','Songti SC',serif" letter-spacing="4">上上签</text>
+              <text x="130" y="254" text-anchor="middle" fill="#e8c27a" font-size="13" font-family="Georgia,serif" letter-spacing="3">FORTUNE</text>
+            </svg>
+            <div class="cylinder-glow"></div>
+          </div>
+          <div class="fortune-actions">
+            <button class="btn btn-gold btn-big" id="btn-draw">🎋 点我摇一摇抽签</button>
+            <button class="btn btn-ghost" id="btn-motion">📱 开启摇一摇</button>
+            <p class="mic-status" id="motion-status">抽到的每一支，都是 mjy 写给爸爸妈妈的</p>
+          </div>
+        </section>
+
+        <!-- Scene 4 -->
+        <section class="scene scene-scratch" id="scene-4" data-scene="4" hidden>
+          <div class="scroll-area">
+            <div class="scene-head">
+              <p class="scene-kicker">SCENE 04 · GOLDEN TICKETS</p>
+              <h2 class="scene-title">金箔跨年刮刮乐</h2>
+              <p class="scene-sub">用手指刮开金箔，看看女儿藏的小承诺</p>
+            </div>
+            <div class="scratch-list" id="scratch-list"></div>
+            <div class="btn-row scratch-all-row">
+              <button class="btn btn-ghost" id="btn-scratch-all">✨ 一键全刮开</button>
+            </div>
+            <p class="scratch-foot">三张券长期有效 · 随时找 mjy 兑换</p>
+          </div>
+        </section>
+
+        <!-- Scene 5 -->
+        <section class="scene scene-polaroid" id="scene-5" data-scene="5" hidden>
+          <div class="scroll-area">
+            <div class="scene-head">
+              <p class="scene-kicker">SCENE 05 · POLAROID</p>
+              <h2 class="scene-title">现场合照 · 拍立得显影</h2>
+              <p class="scene-sub">拍一张或选一张合照，擦一擦，慢慢显影成拍立得</p>
+            </div>
+
+            <div class="polaroid-stage" id="polaroid-stage">
+              <div class="polaroid-frame" id="polaroid-frame">
+                <div class="polaroid-photo-wrap">
+                  <canvas id="polaroid-canvas" width="1080" height="1320"></canvas>
+                  <canvas id="develop-canvas" width="1080" height="1320"></canvas>
+                  <img id="polaroid-img" alt="2027 跨年拍立得" />
+                </div>
+              </div>
+            </div>
+
+            <div class="develop-actions" id="develop-actions" hidden>
+              <p class="hint-line">👆 用手指在照片上擦一擦，照片会慢慢显影</p>
+              <button class="btn btn-ghost btn-small" id="btn-develop">✨ 一键显影</button>
+            </div>
+
+            <div class="camera-box" id="camera-box" hidden>
+              <video id="camera-video" playsinline autoplay muted></video>
+              <div class="camera-reticle" aria-hidden="true"></div>
+              <div class="camera-controls">
+                <button class="btn btn-ghost btn-small" id="btn-flip-cam">🔄 切换前后镜头</button>
+                <button class="shutter" id="btn-shutter" aria-label="按下快门"><span></span></button>
+                <button class="btn btn-ghost btn-small" id="btn-close-cam">关闭镜头</button>
+              </div>
+            </div>
+
+            <div class="polaroid-controls" id="polaroid-controls">
+              <div class="btn-row">
+                <button class="btn btn-gold" id="btn-camera">📸 打开镜头当场合照</button>
+                <label class="btn btn-ghost file-btn" for="file-input">🖼️ 从相册选合照</label>
+                <input id="file-input" type="file" accept="image/*" hidden />
+              </div>
+              <p class="mic-status" id="camera-status"></p>
+
+              <div class="filter-row" id="filter-row" role="radiogroup" aria-label="胶片滤镜">
+                <button class="chip active" data-filter="gold">暖金胶片</button>
+                <button class="chip" data-filter="soft">复古柔光</button>
+                <button class="chip" data-filter="original">原片质感</button>
+              </div>
+
+              <label class="caption-label" for="caption-input">拍立得下方的小字（可以改）</label>
+              <input id="caption-input" type="text" maxlength="20" value="和爸爸妈妈的 2027 第一张合照" />
+
+              <div class="btn-row">
+                <button class="btn btn-gold btn-big" id="btn-save">💾 保存拍立得照片</button>
+              </div>
+              <div class="save-result" id="save-result" hidden>
+                <img id="save-img" alt="2027 跨年拍立得" />
+                <p>长按照片，选择「存储图像」或「保存图片」，就能存进相册啦</p>
+                <a id="save-download" download="2027-polaroid-mjy.png" class="btn btn-ghost btn-small">⬇️ 下载图片</a>
+              </div>
+            </div>
+            <p class="scratch-foot">To 爸爸妈妈 · From mjy</p>
+          </div>
+        </section>
+      </main>
+
+      <!-- Film strip bottom nav -->
+      <nav class="film-nav" id="film-nav" aria-label="场景切换">
+        <div class="sprockets sprockets-top" aria-hidden="true"></div>
+        <div class="film-tabs">
+          <button class="film-tab active" data-go="1"><span class="tab-no">01</span><span class="tab-ico">🎆</span><span class="tab-txt">烟花倒计时</span></button>
+          <button class="film-tab" data-go="2"><span class="tab-no">02</span><span class="tab-ico">🏮</span><span class="tab-txt">放孔明灯</span></button>
+          <button class="film-tab" data-go="3"><span class="tab-no">03</span><span class="tab-ico">🎋</span><span class="tab-txt">摇好运签</span></button>
+          <button class="film-tab" data-go="4"><span class="tab-no">04</span><span class="tab-ico">🎟️</span><span class="tab-txt">刮刮乐</span></button>
+          <button class="film-tab" data-go="5"><span class="tab-no">05</span><span class="tab-ico">📷</span><span class="tab-txt">拍立得</span></button>
+        </div>
+        <div class="sprockets sprockets-bottom" aria-hidden="true"></div>
+      </nav>
+
+      <!-- Lantern blessing card -->
+      <div class="modal" id="lantern-modal" hidden>
+        <div class="modal-backdrop" data-close="lantern-modal"></div>
+        <div class="blessing-card" role="dialog" aria-modal="true">
+          <div class="card-lantern-ico">🏮</div>
+          <p class="card-kicker" id="lantern-card-kicker">来自 mjy 的孔明灯</p>
+          <p class="card-text" id="lantern-card-text"></p>
+          <p class="card-sign" id="lantern-card-sign">— mjy</p>
+          <button class="btn btn-gold btn-small" data-close="lantern-modal">收下这份祝福</button>
+        </div>
+      </div>
+
+      <!-- Fortune slip -->
+      <div class="modal" id="fortune-modal" hidden>
+        <div class="modal-backdrop" data-close="fortune-modal"></div>
+        <div class="fortune-slip" role="dialog" aria-modal="true">
+          <div class="slip-top">
+            <span class="slip-no" id="slip-no">第一签</span>
+            <span class="slip-grade">上上签</span>
+          </div>
+          <h3 class="slip-title" id="slip-title">安康顺遂签</h3>
+          <div class="slip-poem" id="slip-poem"></div>
+          <p class="slip-note" id="slip-note"></p>
+          <div class="slip-actions">
+            <button class="btn btn-ghost btn-small" id="btn-redraw">再摇一支</button>
+            <button class="btn btn-gold btn-small" data-close="fortune-modal">收下好运</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Opening curtain -->
+      <section class="curtain" id="curtain">
+        <div class="curtain-film" aria-hidden="true">
+          <div class="sprockets-v left"></div>
+          <div class="sprockets-v right"></div>
+        </div>
+        <div class="curtain-inner">
+          <div class="countdown-leader" aria-hidden="true"><span>3</span></div>
+          <p class="curtain-kicker">FILM NO. 2027 · EXCLUSIVE SCREENING</p>
+          <div class="curtain-rule"></div>
+          <h1 class="curtain-title">For 爸爸妈妈</h1>
+          <p class="curtain-sub">岁末暖灯，2027 一起开场</p>
+          <p class="curtain-from">— From mjy</p>
+          <button class="btn btn-gold btn-big glow-pulse" id="btn-start">▶ 开启 2027 跨年放映</button>
+          <p class="curtain-foot">建议打开声音 · 竖屏观看体验更佳</p>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" hidden></div>
+    </div>
+  </body>
+</html>
